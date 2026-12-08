@@ -63,7 +63,6 @@
   .done h2{color:#fff;margin:0 0 8px;font-size:1.6rem;letter-spacing:-.01em}
   .done p{color:var(--muted);margin:0 0 18px}
   .hh-waitlist [hidden]{display:none!important}
-  .hh-motion-controls{margin-top:34px;font-size:.78rem;color:var(--muted);text-align:center}
   @media (max-width:860px){.grid{grid-template-columns:1fr;gap:24px}.card{padding:20px}}
   @media (max-width:420px){.row{grid-template-columns:1fr}}
 
@@ -80,7 +79,6 @@
                linear-gradient(0deg,rgba(5,38,46,.78),transparent 65%);
   }
   .hh-waitlist .card{background:rgba(7,49,57,.89)}
-  .hh-waitlist[data-motion="paused"] .hh-motion::before{animation-play-state:paused}
   @keyframes hh-hospital-pan{
     from{transform:scale(1.05) translateX(-1%)}
     to{transform:scale(1.20) translateX(3%)}
@@ -90,15 +88,13 @@
     .hh-motion::before{background-position:36% 43%}
     .hh-motion::after{background:linear-gradient(180deg,rgba(5,38,46,.66),rgba(5,38,46,.79) 65%)}
   }
-  .hh-motion-controls{text-align:left;margin-top:24px}
-  .hh-motion-toggle{font:inherit;font-size:.86rem;color:var(--mint);background:var(--bg1);border:1px solid var(--line);border-radius:999px;padding:.5rem .85rem;cursor:pointer}
   .hh-countdown{max-width:28rem;margin-bottom:1.5rem}
   .hh-countdown h2{color:var(--mint);font-size:1rem;margin-bottom:.7rem}
   .hh-countdown-parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;text-align:center}
   .hh-countdown-part{padding:.5rem .15rem;border:1px solid var(--line);border-radius:12px;background:var(--bg1)}
   .hh-countdown-part span{display:block;font-family:var(--font-display);font-variant-numeric:tabular-nums;font-size:clamp(1.35rem,4vw,2rem);font-weight:700;line-height:1.2}
   .hh-countdown-part small{color:var(--muted);font-size:.75rem}
-  @media (prefers-reduced-motion:reduce){.hh-motion::before{animation:none}.hh-motion-toggle{display:none}}
+  @media (prefers-reduced-motion:reduce){.hh-motion::before{animation:none}}
 </style>
 </head>
 <body>
@@ -204,9 +200,6 @@
         <a class="hh-btn alt" id="shareBtn" href="#"><span data-t="okShare"></span></a>
       </div>
     </section>
-  </div>
-  <div class="hh-motion-controls" lang="en">
-    <button class="hh-motion-toggle" id="hh-motion-toggle" type="button" aria-pressed="false">Pause background animation</button>
   </div>
 </div>
 </main>
@@ -504,13 +497,6 @@ document.addEventListener("visibilitychange", ()=>{
   }
 });
 updateCountdown();
-
-const motionToggle = $("#hh-motion-toggle");
-motionToggle.addEventListener("click", ()=>{
-  const paused = motionToggle.getAttribute("aria-pressed") !== "true";
-  $("#hh-waitlist").dataset.motion = paused ? "paused" : "playing";
-  motionToggle.setAttribute("aria-pressed", String(paused));
-});
 </script>
 </body>
 </html>
