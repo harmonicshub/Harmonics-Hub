@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect legacy and directory URLs while keeping any referral query.
+    RewriteCond %{THE_REQUEST} \s/+healthharmonics(?:\.html|/(?:index\.html)?)[?\s]
+    RewriteRule ^healthharmonics(?:\.html|/(?:index\.html)?)$ /healthharmonics [R=301,L]
+
+    # Serve the waitlist at the extensionless URL.
+    RewriteRule ^healthharmonics$ healthharmonics/index.html [END]
+</IfModule>

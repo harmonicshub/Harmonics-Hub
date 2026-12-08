@@ -222,3 +222,6 @@ button.btn{border:0;cursor:pointer}
 @media (max-width:760px){
   .courses-graphic-section{padding:1.5rem 0 0}
 }
+
+/* ── HealthHarmonics portfolio link ── */
+.health-work-link{align-self:flex-start;margin-top:.5rem;padding:.55rem .9rem;font-size:.9rem}
