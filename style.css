@@ -211,17 +211,5 @@ button.btn{border:0;cursor:pointer}
 .wa-float:hover{transform:scale(1.08);box-shadow:0 10px 28px rgba(37,211,102,.55)}
 @media (prefers-reduced-motion:reduce){.wa-float:hover{transform:none}}
 
-/* ── Summer Classes page ── */
-.summer-hero{background:linear-gradient(160deg,#FFF7E6 0%,var(--ice) 55%,#fff 100%)}
-.summer-facts{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:1.4rem;font-family:var(--font-display);font-weight:600;font-size:.92rem;color:var(--teal-ink)}
-.summer-facts span{background:#fff;border:1px solid rgba(8,61,71,.12);border-radius:999px;padding:.5rem 1rem;box-shadow:0 2px 8px rgba(8,61,71,.06)}
-
-/* ── Summer Classes: course icon graphic ── */
-.courses-graphic-section{padding:2.5rem 0 0}
-.courses-graphic{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 24px rgba(8,61,71,.12))}
-@media (max-width:760px){
-  .courses-graphic-section{padding:1.5rem 0 0}
-}
-
 /* ── HealthHarmonics portfolio link ── */
 .health-work-link{align-self:flex-start;margin-top:.5rem;padding:.55rem .9rem;font-size:.9rem}
