@@ -69,17 +69,27 @@
 
   .hh-waitlist{position:relative;isolation:isolate;overflow:hidden;color:var(--ink);background:linear-gradient(140deg,var(--bg1),var(--bg2));line-height:1.55}
   .hh-waitlist .wrap{padding-block:32px 48px}
-  .hh-motion{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
-    background:radial-gradient(ellipse at 15% 75%,rgba(20,184,166,.20),transparent 55%),radial-gradient(ellipse at 85% 12%,rgba(110,231,183,.15),transparent 42%)}
-  .hh-motion::before{content:"";position:absolute;inset:-56px 0 0;
-    background:linear-gradient(90deg,rgba(110,231,183,.08) 1px,transparent 1px),linear-gradient(rgba(110,231,183,.08) 1px,transparent 1px);
-    background-size:56px 56px;animation:hh-grid 18s linear infinite}
-  .hh-pulse{position:absolute;inset:auto 0 0;width:100%;height:60%;opacity:.28}
-  .hh-pulse .trace{fill:none;stroke:#6ee7b7;stroke-width:2;vector-effect:non-scaling-stroke}
-  .hh-pulse .signal{stroke-dasharray:120 480;animation:hh-signal 7s linear infinite;stroke:#d1fae5;stroke-width:3}
-  .hh-waitlist[data-motion="paused"] .hh-motion::before,.hh-waitlist[data-motion="paused"] .hh-pulse .signal{animation-play-state:paused}
-  @keyframes hh-grid{to{transform:translateY(56px)}}
-  @keyframes hh-signal{to{stroke-dashoffset:-600}}
+  .hh-motion{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .hh-motion::before,.hh-motion::after{content:"";position:absolute;inset:0}
+  .hh-motion::before{
+    background:url("/assets/healthharmonics-hospital.webp") 53% 43% / cover no-repeat;
+    animation:hh-hospital-pan 14s ease-in-out infinite alternate;
+  }
+  .hh-motion::after{
+    background:linear-gradient(90deg,rgba(5,38,46,.87),rgba(5,38,46,.54) 55%,rgba(5,38,46,.67)),
+               linear-gradient(0deg,rgba(5,38,46,.78),transparent 65%);
+  }
+  .hh-waitlist .card{background:rgba(7,49,57,.89)}
+  .hh-waitlist[data-motion="paused"] .hh-motion::before{animation-play-state:paused}
+  @keyframes hh-hospital-pan{
+    from{transform:scale(1.05) translateX(-1%)}
+    to{transform:scale(1.20) translateX(3%)}
+  }
+  @media (max-width:860px){
+    .hh-motion{height:min(760px,100%);mask-image:linear-gradient(#000 70%,transparent)}
+    .hh-motion::before{background-position:36% 43%}
+    .hh-motion::after{background:linear-gradient(180deg,rgba(5,38,46,.66),rgba(5,38,46,.79) 65%)}
+  }
   .hh-motion-controls{text-align:left;margin-top:24px}
   .hh-motion-toggle{font:inherit;font-size:.86rem;color:var(--mint);background:var(--bg1);border:1px solid var(--line);border-radius:999px;padding:.5rem .85rem;cursor:pointer}
   .hh-countdown{max-width:28rem;margin-bottom:1.5rem}
@@ -88,7 +98,7 @@
   .hh-countdown-part{padding:.5rem .15rem;border:1px solid var(--line);border-radius:12px;background:var(--bg1)}
   .hh-countdown-part span{display:block;font-family:var(--font-display);font-variant-numeric:tabular-nums;font-size:clamp(1.35rem,4vw,2rem);font-weight:700;line-height:1.2}
   .hh-countdown-part small{color:var(--muted);font-size:.75rem}
-  @media (prefers-reduced-motion:reduce){.hh-motion::before,.hh-pulse .signal{animation:none}.hh-motion-toggle{display:none}}
+  @media (prefers-reduced-motion:reduce){.hh-motion::before{animation:none}.hh-motion-toggle{display:none}}
 </style>
 </head>
 <body>
@@ -112,12 +122,7 @@
   </div>
 </header>
 <main class="hh-waitlist" id="hh-waitlist">
-<div class="hh-motion" aria-hidden="true">
-  <svg class="hh-pulse" viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid slice">
-    <path class="trace" d="M0 250 H135 L157 226 L176 272 L204 150 L232 307 L252 250 H438 L466 218 L487 276 L515 167 L546 292 L567 250 H768 L788 231 L805 266 L831 192 L857 284 L876 250 H1000"/>
-    <path class="trace signal" pathLength="600" d="M0 250 H135 L157 226 L176 272 L204 150 L232 307 L252 250 H438 L466 218 L487 276 L515 167 L546 292 L567 250 H768 L788 231 L805 266 L831 192 L857 284 L876 250 H1000"/>
-  </svg>
-</div>
+<div class="hh-motion" aria-hidden="true"></div>
 <div class="wrap">
   <header class="hh-product-header">
     <div class="hh-product-brand">
