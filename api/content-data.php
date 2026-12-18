@@ -7,7 +7,8 @@ function harmonics_content_payload(): array
         'company' => [
             'name' => 'HARMONICS HUB',
             'website' => 'https://harmonicshub.ng/',
-            'contactEmail' => 'hello@harmonicshub.ng',
+            'contactEmail' => 'admin@harmonicshub.com.ng',
+            'supportEmail' => 'support@harmonicshub.com.ng',
             'responseWindow' => 'Within 1-2 business days',
             'heroTitle' => 'We design brands, build software, train teams, and support business operations.',
             'heroText' => 'HARMONICS HUB helps organizations look sharper, move faster, and operate with more confidence through brand design, web and software development, practical technology education, and dependable IT support.',
