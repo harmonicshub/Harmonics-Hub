@@ -130,6 +130,22 @@ try {
     ]);
 }
 
+$registration = $formType === 'academy-registration';
+$subject = $registration ? 'Website academy registration' : 'Website enquiry';
+$details = $registration
+    ? "Course: $course\nExperience: $level\nFormat: $format\nPreferred cohort: $cohort"
+    : "Service: $service";
+$body = "Name: $firstName $lastName\nEmail: $email\nPhone: $phone\n$details\n\n$message";
+$headers = "From: admin@harmonicshub.com.ng\r\nContent-Type: text/plain; charset=UTF-8";
+
+try {
+    if (!mail('support@harmonicshub.com.ng', $subject, $body, $headers)) {
+        error_log('Harmonics Hub: support notification could not be sent for a saved submission.');
+    }
+} catch (Throwable $exception) {
+    error_log('Harmonics Hub: support notification failed for a saved submission.');
+}
+
 harmonics_json_response(200, [
     'ok' => true,
     'message' => $formType === 'academy-registration'

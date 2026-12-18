@@ -160,7 +160,6 @@ This website represents the HARMONICS HUB brand and business offering. Content, 
 
 - Website: [harmonicshub.com.ng](https://harmonicshub.com.ng/)
 - Admin: [admin@harmonicshub.com.ng](mailto:admin@harmonicshub.com.ng)
-- Enquiries, quotes and support: [support@harmonicshub.com.ng](mailto:support@harmonicshub.com.ng)
 
 ## License
 

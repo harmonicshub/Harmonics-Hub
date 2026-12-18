@@ -8,7 +8,6 @@ import { ScreenScroll } from "../components/ScreenScroll";
 import { SectionHeader } from "../components/SectionHeader";
 import { SelectChipGroup } from "../components/SelectChipGroup";
 import { useContent } from "../context/ContentContext";
-import { company as defaultCompany } from "../data/siteContent";
 import { theme } from "../theme";
 import { openLink, sendEmail } from "../utils";
 
@@ -137,11 +136,10 @@ export function ContactScreen() {
         <Text style={styles.panelTitle}>Reach us directly</Text>
         <PillRow items={["Brand Identity", "Website Projects", "Custom Software", "Tech Training", "IT Support"]} />
         <Text style={styles.meta}>Admin email: {company.contactEmail}</Text>
-        <Text style={styles.meta}>Enquiries and quotes: {company.supportEmail || defaultCompany.supportEmail}</Text>
         <Text style={styles.meta}>Response window: {company.responseWindow}</Text>
         <View style={styles.inlineActions}>
           <View style={styles.flexAction}>
-            <ActionButton label="Email support" variant="secondary" onPress={() => sendEmail(company.supportEmail || defaultCompany.supportEmail)} />
+            <ActionButton label="Email admin" variant="secondary" onPress={() => sendEmail(company.contactEmail)} />
           </View>
           <View style={styles.flexAction}>
             <ActionButton label="Open Website" variant="secondary" onPress={() => openLink(company.website)} />
