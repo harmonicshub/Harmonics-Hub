@@ -71,7 +71,7 @@ if (contactForm) contactForm.addEventListener('submit', async function (e) {
     this.reset();
   } catch (err) {
     note.className = 'form-note err';
-    note.textContent = 'Could not send right now. Please chat us on WhatsApp or email support@harmonicshub.com.ng.';
+    note.textContent = 'Could not send right now. Please try again or contact us on WhatsApp.';
   } finally {
     btn.disabled = false;
     btn.textContent = 'Send message';
