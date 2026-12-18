@@ -158,10 +158,9 @@ This website represents the HARMONICS HUB brand and business offering. Content, 
 
 ## Contact
 
-Website: [harmonicshub.com.ng](https://harmonicshub.com.ng/)  
-Email: [hello@harmonicshub.com.ng](mailto:hello@harmonicshub.com.ng)
-Website: [harmonicshub.com.ng](https://harmonicshub.com.ng/)  
-Email: [hello@harmonicshub.ng](mailto:hello@harmonicshub.ng)
+- Website: [harmonicshub.com.ng](https://harmonicshub.com.ng/)
+- Admin: [admin@harmonicshub.com.ng](mailto:admin@harmonicshub.com.ng)
+- Enquiries, quotes and support: [support@harmonicshub.com.ng](mailto:support@harmonicshub.com.ng)
 
 ## License
 

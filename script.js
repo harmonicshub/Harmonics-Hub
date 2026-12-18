@@ -27,7 +27,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
 
 // Contact form -> sends details straight to the company email via FormSubmit (free service).
 // NOTE: the very first submission triggers a one-time activation email to
-// harmoniicshub@gmail.com — open it and click "Activate" once, then all
+// support@harmonicshub.com.ng — open it and click "Activate" once, then all
 // future messages arrive directly in the inbox.
 const contactForm = document.getElementById('contactForm');
 if (contactForm) contactForm.addEventListener('submit', async function (e) {
@@ -53,7 +53,7 @@ if (contactForm) contactForm.addEventListener('submit', async function (e) {
   btn.disabled = true;
   btn.textContent = 'Sending…';
   try {
-    const res = await fetch('https://formsubmit.co/ajax/harmoniicshub@gmail.com', {
+    const res = await fetch('https://formsubmit.co/ajax/support@harmonicshub.com.ng', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
@@ -71,7 +71,7 @@ if (contactForm) contactForm.addEventListener('submit', async function (e) {
     this.reset();
   } catch (err) {
     note.className = 'form-note err';
-    note.textContent = 'Could not send right now. Please chat us on WhatsApp or email harmoniicshub@gmail.com.';
+    note.textContent = 'Could not send right now. Please chat us on WhatsApp or email support@harmonicshub.com.ng.';
   } finally {
     btn.disabled = false;
     btn.textContent = 'Send message';
@@ -104,7 +104,7 @@ if (registerForm) registerForm.addEventListener('submit', async function (e) {
   btn.disabled = true;
   btn.textContent = 'Registering…';
   try {
-    const res = await fetch('https://formsubmit.co/ajax/harmoniicshub@gmail.com', {
+    const res = await fetch('https://formsubmit.co/ajax/support@harmonicshub.com.ng', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({

@@ -1,7 +1,8 @@
 export const company = {
   name: "HARMONICS HUB",
   website: "https://harmonicshub.com/",
-  contactEmail: "hello@harmonicshub.com",
+  contactEmail: "admin@harmonicshub.com.ng",
+  supportEmail: "support@harmonicshub.com.ng",
   responseWindow: "Within 1-2 business days",
   heroTitle:
     "We design brands, build software, train teams, and support business operations.",
